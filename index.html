@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newdle Blue Gold Athletic – Package Design</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0d0d1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Arial', sans-serif;
+      padding: 40px 20px;
+    }
+
+    .stage-label {
+      color: #555;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    /* ===== PACKAGE WRAPPER ===== */
+    .package {
+      width: 690px;
+      height: 210px;
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px #D4AF3722,
+        0 20px 80px #00000090,
+        0 0 60px #1A237E44;
+    }
+
+    /* ===== BACKGROUND ===== */
+    .bg {
+      position: absolute;
+      inset: 0;
+      background: #1A237E;
+    }
+
+    /* Subtle radial vignette */
+    .bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, #1e2b9b 0%, #0e1660 100%);
+    }
+
+    /* ===== EMBOSSED PATTERN (SVG overlay) ===== */
+    .emboss-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0.07;
+    }
+
+    /* ===== GOLD EDGE LINES ===== */
+    .edge-top,
+    .edge-bottom {
+      position: absolute;
+      left: 0; right: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #D4AF37 20%, #f0d060 50%, #D4AF37 80%, transparent);
+      z-index: 5;
+    }
+    .edge-top    { top: 10px; }
+    .edge-bottom { bottom: 10px; }
+
+    .edge-left,
+    .edge-right {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 1.5px;
+      background: linear-gradient(180deg, transparent, #D4AF37 20%, #f0d060 50%, #D4AF37 80%, transparent);
+      z-index: 5;
+    }
+    .edge-left  { left: 10px; }
+    .edge-right { right: 10px; }
+
+    /* ===== LAYOUT SECTIONS ===== */
+    .layout {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: stretch;
+      z-index: 10;
+    }
+
+    /* ---- LEFT ACCENT BAND ---- */
+    .left-band {
+      width: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid #D4AF3730;
+      gap: 8px;
+      padding: 16px 0;
+    }
+
+    .helix-icon {
+      width: 28px;
+      opacity: 0.85;
+    }
+
+    .vertical-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      font-size: 8px;
+      letter-spacing: 3px;
+      color: #D4AF37;
+      opacity: 0.7;
+      text-transform: uppercase;
+    }
+
+    /* ---- CENTER SECTION ---- */
+    .center-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      gap: 0;
+    }
+
+    .pre-label {
+      font-size: 7.5px;
+      letter-spacing: 5px;
+      color: #D4AF3799;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .logo-newdle {
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: 8px;
+      line-height: 1;
+      text-transform: uppercase;
+      background: linear-gradient(
+        135deg,
+        #b8922a 0%,
+        #D4AF37 25%,
+        #f5e070 45%,
+        #fff8a0 50%,
+        #f5e070 55%,
+        #D4AF37 75%,
+        #a07820 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 8px #D4AF3755);
+      font-family: 'Arial Black', 'Impact', sans-serif;
+    }
+
+    .tagline {
+      font-size: 8.5px;
+      letter-spacing: 4px;
+      color: #D4AF37;
+      text-transform: uppercase;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    /* Window / noodle showcase */
+    .noodle-window-wrap {
+      margin-top: 10px;
+      width: 200px;
+      height: 34px;
+      border: 1.5px solid #D4AF37;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 10px #D4AF3730, inset 0 0 8px #00000040;
+    }
+
+    .noodle-window-inner {
+      width: 100%;
+      height: 100%;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          #c8a96e22 0px, #c8a96e22 1px,
+          transparent 1px, transparent 4px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          #c8b07855 0px, #c8b07855 1px,
+          transparent 1px, transparent 6px
+        ),
+        linear-gradient(135deg, #2a1a00, #3d2800, #1a1000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .noodle-window-label {
+      font-size: 7px;
+      letter-spacing: 2px;
+      color: #D4AF3788;
+      text-transform: uppercase;
+    }
+
+    /* ---- RIGHT SECTION – NUTRITION GAUGES ---- */
+    .right-section {
+      width: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 1px solid #D4AF3730;
+      padding: 12px 14px;
+      gap: 8px;
+    }
+
+    .gauges-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gauge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .gauge-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid #D4AF37;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #0e1660;
+      box-shadow: 0 0 8px #D4AF3730, inset 0 0 6px #00000060;
+    }
+
+    .gauge-circle.highlight {
+      border-color: #f5e070;
+      border-width: 2px;
+      box-shadow: 0 0 14px #D4AF3760, inset 0 0 8px #D4AF3715;
+      background: #111e70;
+    }
+
+    .gauge-value {
+      font-size: 11px;
+      font-weight: 800;
+      color: #D4AF37;
+      line-height: 1;
+      font-family: 'Arial Black', sans-serif;
+    }
+
+    .gauge-circle.highlight .gauge-value {
+      font-size: 12px;
+      color: #f5e070;
+    }
+
+    .gauge-unit {
+      font-size: 7px;
+      color: #D4AF3799;
+      line-height: 1;
+    }
+
+    .gauge-label {
+      font-size: 7px;
+      letter-spacing: 1px;
+      color: #D4AF37aa;
+      text-transform: uppercase;
+    }
+
+    /* Arc indicator on gauge */
+    .gauge-arc {
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+    }
+
+    /* Protein is highlighted – show "P" letter */
+    .gauge-letter {
+      font-size: 7px;
+      font-weight: 700;
+      color: #D4AF3766;
+      position: absolute;
+      top: 3px;
+      right: 4px;
+    }
+
+    .nutrition-title {
+      font-size: 7px;
+      letter-spacing: 3px;
+      color: #D4AF3766;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    /* ===== BOTTOM BADGE ===== */
+    .bottom-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 6.5px;
+      letter-spacing: 3px;
+      color: #D4AF3755;
+      text-transform: uppercase;
+      white-space: nowrap;
+      z-index: 12;
+    }
+
+    /* ===== PILLOW SEAM (sides) ===== */
+    .seam-left,
+    .seam-right {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 6px;
+      z-index: 20;
+    }
+    .seam-left {
+      left: 0;
+      background: linear-gradient(90deg, #0a1050, transparent);
+    }
+    .seam-right {
+      right: 0;
+      background: linear-gradient(90deg, transparent, #0a1050);
+    }
+
+    /* ===== SPEC LABEL ===== */
+    .spec-info {
+      margin-top: 32px;
+      text-align: center;
+      color: #D4AF3766;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="stage-label">Package Design · Studio Preview</p>
+
+  <!-- ========== PACKAGE ========== -->
+  <div class="package">
+
+    <!-- Background -->
+    <div class="bg"></div>
+
+    <!-- Embossed SVG pattern -->
+    <svg class="emboss-layer" viewBox="0 0 690 210" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <!-- DNA helix lines -->
+      <g stroke="#D4AF37" stroke-width="0.8" fill="none">
+        <!-- Left helix cluster -->
+        <path d="M30,20 Q50,50 30,80 Q10,110 30,140 Q50,170 30,200"/>
+        <path d="M50,20 Q30,50 50,80 Q70,110 50,140 Q30,170 50,200"/>
+        <line x1="30" y1="38" x2="50" y2="38"/>
+        <line x1="30" y1="62" x2="50" y2="62"/>
+        <line x1="30" y1="86" x2="50" y2="86"/>
+        <line x1="30" y1="110" x2="50" y2="110"/>
+        <line x1="30" y1="134" x2="50" y2="134"/>
+        <line x1="30" y1="158" x2="50" y2="158"/>
+        <line x1="30" y1="182" x2="50" y2="182"/>
+
+        <!-- Right helix cluster -->
+        <path d="M630,20 Q650,50 630,80 Q610,110 630,140 Q650,170 630,200"/>
+        <path d="M650,20 Q630,50 650,80 Q670,110 650,140 Q630,170 650,200"/>
+        <line x1="630" y1="38" x2="650" y2="38"/>
+        <line x1="630" y1="62" x2="650" y2="62"/>
+        <line x1="630" y1="86" x2="650" y2="86"/>
+        <line x1="630" y1="110" x2="650" y2="110"/>
+        <line x1="630" y1="134" x2="650" y2="134"/>
+        <line x1="630" y1="158" x2="650" y2="158"/>
+        <line x1="630" y1="182" x2="650" y2="182"/>
+      </g>
+
+      <!-- Muscle fiber lines (diagonal texture) -->
+      <g stroke="#D4AF37" stroke-width="0.5" fill="none" opacity="0.6">
+        <line x1="80"  y1="0"   x2="180" y2="210"/>
+        <line x1="110" y1="0"   x2="210" y2="210"/>
+        <line x1="140" y1="0"   x2="240" y2="210"/>
+        <line x1="200" y1="0"   x2="300" y2="210"/>
+        <line x1="260" y1="0"   x2="360" y2="210"/>
+        <line x1="320" y1="0"   x2="420" y2="210"/>
+        <line x1="380" y1="0"   x2="480" y2="210"/>
+        <line x1="440" y1="0"   x2="540" y2="210"/>
+        <line x1="500" y1="0"   x2="600" y2="210"/>
+        <line x1="560" y1="0"   x2="660" y2="210"/>
+
+        <line x1="80"  y1="210" x2="180" y2="0"/>
+        <line x1="140" y1="210" x2="240" y2="0"/>
+        <line x1="200" y1="210" x2="300" y2="0"/>
+        <line x1="320" y1="210" x2="420" y2="0"/>
+        <line x1="440" y1="210" x2="540" y2="0"/>
+        <line x1="560" y1="210" x2="660" y2="0"/>
+      </g>
+
+      <!-- Hexagon nodes -->
+      <g stroke="#D4AF37" stroke-width="0.6" fill="none" opacity="0.4">
+        <polygon points="345,15 355,21 355,33 345,39 335,33 335,21"/>
+        <polygon points="345,95 355,101 355,113 345,119 335,113 335,101"/>
+        <polygon points="345,170 355,176 355,188 345,194 335,188 335,176"/>
+        <polygon points="160,95 170,101 170,113 160,119 150,113 150,101"/>
+        <polygon points="530,95 540,101 540,113 530,119 520,113 520,101"/>
+      </g>
+    </svg>
+
+    <!-- Gold edge borders -->
+    <div class="edge-top"></div>
+    <div class="edge-bottom"></div>
+    <div class="edge-left"></div>
+    <div class="edge-right"></div>
+
+    <!-- Pillow seam shadows -->
+    <div class="seam-left"></div>
+    <div class="seam-right"></div>
+
+    <!-- Layout -->
+    <div class="layout">
+
+      <!-- LEFT BAND -->
+      <div class="left-band">
+        <svg class="helix-icon" viewBox="0 0 30 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8,5 Q18,20 8,35 Q0,50 8,65 Q18,80 8,95" stroke="#D4AF37" stroke-width="1.5" fill="none"/>
+          <path d="M22,5 Q12,20 22,35 Q30,50 22,65 Q12,80 22,95" stroke="#D4AF37" stroke-width="1.5" fill="none"/>
+          <line x1="8" y1="15" x2="22" y2="15" stroke="#D4AF37" stroke-width="1"/>
+          <line x1="8" y1="28" x2="22" y2="28" stroke="#D4AF37" stroke-width="1"/>
+          <line x1="8" y1="42" x2="22" y2="42" stroke="#D4AF37" stroke-width="1"/>
+          <line x1="8" y1="55" x2="22" y2="55" stroke="#D4AF37" stroke-width="1"/>
+          <line x1="8" y1="68" x2="22" y2="68" stroke="#D4AF37" stroke-width="1"/>
+        </svg>
+        <span class="vertical-text">Premium</span>
+      </div>
+
+      <!-- CENTER -->
+      <div class="center-section">
+        <span class="pre-label">High Protein Performance</span>
+        <span class="logo-newdle">NEWDLE</span>
+        <span class="tagline">BUILD YOUR MUSCLE</span>
+
+        <!-- Noodle window -->
+        <div class="noodle-window-wrap">
+          <div class="noodle-window-inner">
+            <!-- Noodle texture via SVG -->
+            <svg width="200" height="34" viewBox="0 0 200 34" style="position:absolute;inset:0;" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="ng1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="#c8a050" stop-opacity="0.6"/>
+                  <stop offset="100%" stop-color="#7a5a18" stop-opacity="0.6"/>
+                </linearGradient>
+              </defs>
+              <!-- Wavy noodle strands -->
+              <g stroke="url(#ng1)" stroke-width="1.2" fill="none">
+                <path d="M0,8  Q25,4  50,8  Q75,12 100,8  Q125,4  150,8  Q175,12 200,8"/>
+                <path d="M0,14 Q25,10 50,14 Q75,18 100,14 Q125,10 150,14 Q175,18 200,14"/>
+                <path d="M0,20 Q25,16 50,20 Q75,24 100,20 Q125,16 150,20 Q175,24 200,20"/>
+                <path d="M0,26 Q25,22 50,26 Q75,30 100,26 Q125,22 150,26 Q175,30 200,26"/>
+                <path d="M0,5  Q30,9  60,5  Q90,1  120,5  Q150,9  180,5  Q195,3 200,5"/>
+                <path d="M0,11 Q30,15 60,11 Q90,7  120,11 Q150,15 180,11 Q195,9 200,11"/>
+                <path d="M0,17 Q30,21 60,17 Q90,13 120,17 Q150,21 180,17 Q195,15 200,17"/>
+                <path d="M0,23 Q30,27 60,23 Q90,19 120,23 Q150,27 180,23 Q195,21 200,23"/>
+                <path d="M0,29 Q30,33 60,29 Q90,25 120,29 Q150,33 180,29 Q195,27 200,29"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: NUTRITION GAUGES -->
+      <div class="right-section">
+        <span class="nutrition-title">Nutrition per serving</span>
+        <div class="gauges-row">
+
+          <!-- Protein (highlighted) -->
+          <div class="gauge">
+            <div class="gauge-circle highlight">
+              <svg style="position:absolute;inset:-2px;width:calc(100%+4px);height:calc(100%+4px);" viewBox="0 0 46 46">
+                <circle cx="23" cy="23" r="20" fill="none" stroke="#f5e070" stroke-width="2"
+                  stroke-dasharray="100 26" stroke-linecap="round"
+                  transform="rotate(-90 23 23)" opacity="0.5"/>
+              </svg>
+              <span class="gauge-letter">P</span>
+              <span class="gauge-value">30g</span>
+              <span class="gauge-unit">protein</span>
+            </div>
+            <span class="gauge-label" style="color:#f5e070;font-weight:700;">Protein</span>
+          </div>
+
+          <!-- Fat -->
+          <div class="gauge">
+            <div class="gauge-circle">
+              <svg style="position:absolute;inset:-2px;width:calc(100%+4px);height:calc(100%+4px);" viewBox="0 0 46 46">
+                <circle cx="23" cy="23" r="20" fill="none" stroke="#D4AF37" stroke-width="1.5"
+                  stroke-dasharray="14 112" stroke-linecap="round"
+                  transform="rotate(-90 23 23)" opacity="0.5"/>
+              </svg>
+              <span class="gauge-letter">F</span>
+              <span class="gauge-value" style="font-size:10px;">2.1g</span>
+              <span class="gauge-unit">fat</span>
+            </div>
+            <span class="gauge-label">Fat</span>
+          </div>
+
+          <!-- Carbs -->
+          <div class="gauge">
+            <div class="gauge-circle">
+              <svg style="position:absolute;inset:-2px;width:calc(100%+4px);height:calc(100%+4px);" viewBox="0 0 46 46">
+                <circle cx="23" cy="23" r="20" fill="none" stroke="#D4AF37" stroke-width="1.5"
+                  stroke-dasharray="70 56" stroke-linecap="round"
+                  transform="rotate(-90 23 23)" opacity="0.5"/>
+              </svg>
+              <span class="gauge-letter">C</span>
+              <span class="gauge-value">45g</span>
+              <span class="gauge-unit">carbs</span>
+            </div>
+            <span class="gauge-label">Carbs</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /layout -->
+
+  </div><!-- /package -->
+
+  <p class="spec-info">23cm × 7cm · Matte Navy Blue · Gold Foil · Pillow Pouch</p>
+
+</body>
+</html>
